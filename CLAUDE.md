@@ -16,7 +16,7 @@ Branch: `main`
 index.html              ← Home page (hero, education, R&L timeline, project carousel, skills)
 projects.html           ← Projects grid with filter buttons
 teams.html              ← Teams card grid
-gallery.html            ← Photo gallery
+gallery.html            ← 3D printing gallery (linked in nav)
 contact.html            ← Contact form
 about.html              ← KEPT ON DISK but NOT linked anywhere (removed from all navs)
 
@@ -26,6 +26,8 @@ projects/
   servo-motor.html
   robotic-arm.html
   potato-slicer.html
+  four-axis-printer.html
+  bevameter.html
   mil-rover.html
   apollo.html
 
@@ -39,9 +41,9 @@ images/                 ← All media (subdirs per project)
 ```
 
 ## Nav Links (all pages)
-Home | Projects | Teams | Contact
+Home | Projects | Teams | Gallery | Contact
 - NO About link (about.html unlinked but kept on disk)
-- NO Gallery link (gallery.html unlinked but kept on disk — in progress, not ready)
+- Gallery link restored (Dec 2026). mil-rover.html nav is inside an encoded bundle and was not updated
 - Active page gets `class="active"` on its nav `<a>`
 
 ## Path Conventions
@@ -100,6 +102,8 @@ All cards use `data-category="..."` for JS filter. Categories in use:
 
 | Card | Link | Category |
 |------|------|----------|
+| Vehicle-Mounted Bevameter | projects/bevameter.html | mechanical design academic |
+| 4-Axis 3D Printer | projects/four-axis-printer.html | robotics design |
 | S.C.A.N. Drone | projects/scan-drone.html | robotics controls |
 | Air Engine | projects/air-engine.html | mechanical design |
 | 360° Servo Motor | projects/servo-motor.html | robotics mechanical |

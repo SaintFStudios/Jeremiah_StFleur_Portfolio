@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4-Axis 3D Printer — Jeremiah St. Fleur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Outfit', sans-serif; background: #fff; color: #2d3436; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: #4a90e2; text-decoration: none; transition: color 0.2s; }
+    a:hover { color: #d35400; }
+    img { max-width: 100%; display: block; }
+
+    .sd-nav { background: rgba(30,58,95,0.97); padding: 18px 48px; display: flex; align-items: center; justify-content: space-between; }
+    .sd-nav .logo { font: 800 1.4rem 'Outfit', sans-serif; color: #f39c12; letter-spacing: -0.02em; text-decoration: none; }
+    .sd-nav .logo span { color: #4a90e2; }
+    .sd-nav .nav-links { display: flex; gap: 28px; align-items: center; }
+    .sd-nav .nav-links a { font: 500 0.9rem 'Outfit', sans-serif; color: rgba(255,255,255,0.65); text-decoration: none; transition: color 0.2s; }
+    .sd-nav .nav-links a:hover { color: #fff; }
+    .sd-nav .nav-links a.active { color: #f39c12; padding-bottom: 3px; border-bottom: 2px solid #f39c12; }
+
+    .sd-hero { position: relative; overflow: hidden; min-height: 380px; display: flex; flex-direction: column; justify-content: flex-end; }
+    .sd-hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+    .sd-hero .overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(13,27,46,0.93) 0%, rgba(30,58,95,0.87) 60%, rgba(44,82,130,0.75) 100%); }
+    .sd-hero .content { position: relative; padding: 56px 48px 48px; }
+    .sd-hero .back-link { display: flex; align-items: center; gap: 6px; font: 500 0.82rem 'Outfit', sans-serif; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 22px; width: fit-content; }
+    .sd-hero .back-link:hover { color: rgba(255,255,255,0.8); }
+    .sd-hero .label { color: #f39c12; font: 500 0.88rem 'Outfit', sans-serif; display: flex; align-items: center; gap: 6px; font-style: italic; margin-bottom: 14px; }
+    .sd-hero h1 { font: 800 2.8rem 'Outfit', sans-serif; letter-spacing: -0.03em; line-height: 1.1; color: white; margin-bottom: 6px; }
+    .sd-hero .subtitle { font: 400 1rem 'Outfit', sans-serif; color: rgba(243,156,18,0.85); margin-bottom: 14px; }
+    .sd-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .sd-meta span { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.8); font: 500 0.82rem 'Outfit', sans-serif; padding: 6px 14px; border-radius: 30px; display: flex; align-items: center; gap: 6px; }
+    .sd-meta span i { color: #f39c12; }
+    .sd-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sd-tags span { background: rgba(243,156,18,0.18); border: 1px solid rgba(243,156,18,0.35); color: #f39c12; font: 600 0.76rem 'Outfit', sans-serif; padding: 4px 12px; border-radius: 20px; }
+
+    .sd-section { padding: 60px 48px; }
+    .sd-section-light { background: #f0f6fb; padding: 60px 48px; }
+    .sd-h2 { font: 700 1.55rem 'Outfit', sans-serif; color: #1e3a5f; letter-spacing: -0.02em; margin-bottom: 16px; }
+
+    .sd-overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: center; }
+    .sd-overview-grid p { font: 400 1.05rem 'Outfit', sans-serif; color: #4a5568; line-height: 1.9; }
+    .sd-img-card { border-radius: 10px; overflow: hidden; box-shadow: 0 8px 32px rgba(30,58,95,0.14); border: 1px solid #dee2e6; }
+    .sd-img-card img { width: 100%; height: 320px; object-fit: contain; background: #f8f9fa; display: block; }
+    .sd-img-cap { padding: 10px 16px; background: #f8f9fa; font: 400 0.78rem 'JetBrains Mono', monospace; color: #718096; border-top: 1px solid #dee2e6; }
+
+    .sd-carousel { position: relative; overflow: hidden; border-radius: 10px; border: 1px solid #dee2e6; }
+    .sd-carousel-track { display: flex; transition: transform 0.4s ease; }
+    .sd-carousel-track figure { min-width: 100%; margin: 0; background: #0d1117; overflow: hidden; }
+    .sd-carousel-track figure img { width: 100%; height: 400px; object-fit: contain; background: #0d1117; display: block; }
+    .sd-carousel-track figure figcaption { padding: 10px 14px; font: 400 0.75rem 'JetBrains Mono', monospace; color: #718096; border-top: 1px solid #dee2e6; background: #fff; }
+    .sd-carousel-btn { position: absolute; top: calc(50% - 16px); transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; background: #1e3a5f; border: none; color: white; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2; box-shadow: 0 2px 8px rgba(0,0,0,0.25); transition: background 0.2s; }
+    .sd-carousel-btn:hover { background: #d35400; }
+    .sd-carousel-btn.prev { left: 10px; }
+    .sd-carousel-btn.next { right: 10px; }
+    .sd-carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+    .sd-carousel-dots button { width: 8px; height: 8px; border-radius: 50%; border: none; background: #dee2e6; cursor: pointer; padding: 0; transition: background 0.2s; }
+    .sd-carousel-dots button.active { background: #1e3a5f; }
+
+    .sd-specs-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .sd-spec-card { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 10px; padding: 20px 18px; border-top: 3px solid #d35400; }
+    .sd-spec-card .s-label { font: 600 0.7rem 'JetBrains Mono', monospace; color: #718096; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+    .sd-spec-card .s-value { font: 700 1.05rem 'Outfit', sans-serif; color: #1e3a5f; margin-bottom: 3px; }
+    .sd-spec-card .s-sub { font: 400 0.8rem 'Outfit', sans-serif; color: #718096; }
+
+    .sd-code-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 20px; align-items: start; }
+    .sd-code-block { border-radius: 10px; overflow: hidden; border: 1px solid #30363d; }
+    .sd-code-header { background: #161b22; padding: 12px 20px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #30363d; }
+    .sd-code-header .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .sd-code-header .filename { font: 400 0.78rem 'JetBrains Mono', monospace; color: #8b949e; margin-left: 8px; }
+    .sd-code-header .lang { font: 400 0.72rem 'JetBrains Mono', monospace; color: rgba(255,255,255,0.18); margin-left: auto; }
+    .sd-code-body { background: #0d1117; padding: 22px 26px; font: 400 12.5px/1.85 'JetBrains Mono', monospace; color: #e6edf3; overflow-x: auto; }
+    .c-comment { color: #8b949e; }
+    .c-kw { color: #ff7b72; }
+    .c-macro { color: #ffa657; }
+    .c-fn { color: #d2a8ff; }
+    .c-num { color: #79c0ff; }
+
+    .sd-wiring-card { border-radius: 10px; overflow: hidden; border: 1px solid #dee2e6; background: #fff; }
+    .sd-wiring-card .wiring-header { background: #1e3a5f; padding: 10px 16px; font: 600 0.68rem 'JetBrains Mono', monospace; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.08em; }
+    .sd-wiring-card .wiring-cap { padding: 8px 14px; font: 400 0.72rem 'JetBrains Mono', monospace; color: #718096; border-top: 1px solid #dee2e6; }
+    .wiring-slot { width: 100%; height: 380px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; color: #a0aec0; font: 400 0.82rem 'JetBrains Mono', monospace; border: 2px dashed #dee2e6; cursor: pointer; position: relative; overflow: hidden; }
+    .wiring-slot img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .wiring-slot input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+    .wiring-slot .placeholder { display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+
+    .sd-bom { border: 1px solid #dee2e6; border-radius: 10px; overflow: hidden; }
+    .sd-bom .bom-header { display: grid; grid-template-columns: 60px 1fr 130px; background: #1e3a5f; padding: 12px 20px; }
+    .sd-bom .bom-header div { font: 600 0.7rem 'JetBrains Mono', monospace; color: rgba(255,255,255,0.45); text-transform: uppercase; }
+    .sd-bom .bom-row { display: grid; grid-template-columns: 60px 1fr 130px; padding: 13px 20px; border-top: 1px solid #dee2e6; background: white; align-items: center; }
+    .sd-bom .bom-qty { font: 600 0.85rem 'JetBrains Mono', monospace; color: #d35400; }
+    .sd-bom .bom-part { font: 500 0.92rem 'Outfit', sans-serif; color: #1e3a5f; }
+    .sd-bom .bom-cat { font: 400 0.78rem 'Outfit', sans-serif; color: #718096; background: #f0f6fb; padding: 3px 10px; border-radius: 20px; width: fit-content; }
+
+    .sd-footer-nav { background: #f0f6fb; padding: 36px 48px; display: flex; justify-content: space-between; align-items: center; border-top: 3px solid #1e3a5f; }
+    .sd-footer-nav .all-projects { display: flex; align-items: center; gap: 8px; font: 600 0.88rem 'Outfit', sans-serif; color: #4a90e2; text-decoration: none; }
+    .sd-footer-nav .all-projects:hover { color: #1e3a5f; }
+    .sd-footer-nav .next-label { font: 400 0.72rem 'JetBrains Mono', monospace; color: #718096; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .sd-footer-nav .next-link { font: 700 0.95rem 'Outfit', sans-serif; color: #1e3a5f; display: flex; align-items: center; gap: 6px; justify-content: flex-end; text-decoration: none; }
+    .sd-footer-nav .next-link:hover { color: #d35400; }
+    .sd-footer-nav .next-link i { color: #d35400; font-size: 0.82rem; }
+
+    .site-footer { background: #0d1b2e; padding: 32px 48px; text-align: center; }
+    .site-footer .footer-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 12px; }
+    .site-footer .footer-links a { font: 500 0.85rem 'Outfit', sans-serif; color: rgba(255,255,255,0.5); text-decoration: none; }
+    .site-footer .footer-links a:hover { color: #f39c12; }
+    .site-footer p { font: 400 0.78rem 'Outfit', sans-serif; color: rgba(255,255,255,0.25); }
+
+    @media (max-width: 900px) {
+      .sd-nav { padding: 16px 24px; }
+      .sd-hero .content { padding: 40px 24px 32px; }
+      .sd-overview-grid { grid-template-columns: 1fr; gap: 24px; }
+      .sd-specs-grid { grid-template-columns: 1fr 1fr; }
+      .sd-code-grid { grid-template-columns: 1fr; }
+      .sd-section, .sd-section-light { padding: 40px 24px; }
+      .sd-footer-nav { padding: 28px 24px; flex-direction: column; gap: 16px; align-items: flex-start; }
+    }
+    @media (max-width: 580px) {
+      .sd-nav .nav-links { display: none; }
+      .sd-specs-grid { grid-template-columns: 1fr; }
+      .sd-hero h1 { font-size: 2rem; }
+    }
+    .sd-photo-slot { height: 300px; border: 2px dashed #cbd5e0; border-radius: 10px; background: #f8f9fa; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #a0aec0; font: 400 0.8rem 'JetBrains Mono', monospace; text-align: center; padding: 16px; }
+    .sd-photo-slot i { font-size: 1.8rem; }
+    .sd-photo-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .sd-list { list-style: none; }
+    .sd-list li { padding: 8px 0 8px 22px; position: relative; color: #4a5568; font-size: 1rem; }
+    .sd-list li::before { content: '\25B8'; position: absolute; left: 0; color: #d35400; }
+    @media (max-width: 900px) { .sd-photo-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="sd-nav">
+  <a href="../index.html" class="logo">J<span>.</span>StFleur</a>
+  <div class="nav-links">
+    <a href="../index.html">Home</a>
+    <a href="../projects.html" class="active">Projects</a>
+    <a href="../teams.html">Teams</a>
+    <a href="../gallery.html">Gallery</a>
+    <a href="../contact.html">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<!-- TODO: add a hero photo as <img class="bg" src="..."> once you have one -->
+<div class="sd-hero">
+  <div class="overlay"></div>
+  <div class="content">
+    <a href="../projects.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Projects</a>
+    <div class="label"><i class="fas fa-cube"></i> Club Project &mdash; UF 3D Print &amp; Design Club</div>
+    <h1>4-Axis 3D Printer</h1>
+    <div class="subtitle">Ender 3 Neo Max Converted to a Rotating B-Axis Printhead</div>
+    <div class="sd-meta">
+      <span><i class="fas fa-calendar"></i> [START] &ndash; Present</span>
+      <span><i class="fas fa-users"></i> Team Lead, Team Saint F Studios</span>
+      <span><i class="fas fa-tag"></i> Robotics &amp; Additive Manufacturing</span>
+    </div>
+    <div class="sd-tags">
+      <span>Multi-Axis Printing</span>
+      <span>RepRapFirmware</span>
+      <span>Python</span>
+      <span>Slicer Development</span>
+      <span>Mechanical Design</span>
+    </div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<div class="sd-section">
+  <div class="sd-overview-grid">
+    <div>
+      <h2 class="sd-h2">Project Overview</h2>
+      <p>A club build that turns an Ender 3 Neo Max into a 4-axis printer. A stepper on the X-carriage rotates the printhead about a B-axis, so the nozzle can tilt into a part and print overhangs without supports. The team split into electrical, mechanical and software subteams. The printer runs a FYSETC Big Dipper board on RepRapFirmware, and the toolpaths come from a custom Python slicer that writes XYZB G-code. Prototype 1 was presented at UF&rsquo;s Student Thinking Big showcase.</p>
+    </div>
+    <div class="sd-photo-slot"><i class="fas fa-camera"></i>Photo: Prototype 1 on the bench<br>images/four-axis/prototype-1.jpg</div>
+  </div>
+</div>
+
+<!-- SPECS -->
+<div class="sd-section-light">
+  <div style="margin-bottom:32px"><h2 class="sd-h2">System Breakdown</h2></div>
+  <div class="sd-specs-grid">
+    <div class="sd-spec-card">
+      <div class="s-label">Base Machine</div>
+      <div class="s-value">Ender 3 Neo Max</div>
+      <div class="s-sub">Large-format FDM frame, modified</div>
+    </div>
+    <div class="sd-spec-card">
+      <div class="s-label">Added Axis</div>
+      <div class="s-value">B-Axis Rotation</div>
+      <div class="s-sub">Stepper on the X-carriage tilts the printhead</div>
+    </div>
+    <div class="sd-spec-card">
+      <div class="s-label">Controller</div>
+      <div class="s-value">FYSETC Big Dipper</div>
+      <div class="s-sub">Duet3 Mini5+ compatible, 7x TMC2209</div>
+    </div>
+    <div class="sd-spec-card">
+      <div class="s-label">Firmware</div>
+      <div class="s-value">RepRapFirmware</div>
+      <div class="s-sub">Configured for XYZB motion</div>
+    </div>
+    <div class="sd-spec-card">
+      <div class="s-label">Slicer</div>
+      <div class="s-value">Custom Python</div>
+      <div class="s-sub">numpy + trimesh, CLI and GUI</div>
+    </div>
+    <div class="sd-spec-card">
+      <div class="s-label">Output</div>
+      <div class="s-value">XYZB G-code</div>
+      <div class="s-sub">Progressive B rotation per layer</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLICER -->
+<div class="sd-section">
+  <div style="margin-bottom:24px"><h2 class="sd-h2">Slicer Development</h2></div>
+  <ul class="sd-list">
+    <li>Loads an STL, checks the mesh, and slices it into layers.</li>
+    <li>An overhang analyzer finds problem geometry and builds a rotation schedule (linear, S-curve or geometry-aware).</li>
+    <li>Generates wall perimeters and grid infill, then writes XYZB G-code for RepRapFirmware.</li>
+    <li>In progress: multiplane slicing, where each zone gets its own cutting plane and nozzle angle instead of one global Z.</li>
+    <li>In progress: tighter integration of the FullControl multi-axis library into the toolpath pipeline.</li>
+  </ul>
+  <p style="margin-top:20px;color:#4a5568;">Source: <a href="https://github.com/SaintFStudios/Slicer" target="_blank">github.com/SaintFStudios/Slicer</a></p>
+</div>
+
+<!-- BUILD PHOTOS -->
+<div class="sd-section-light">
+  <div style="margin-bottom:32px"><h2 class="sd-h2">Build &amp; Test Prints</h2></div>
+  <div class="sd-photo-grid">
+    <div class="sd-photo-slot"><i class="fas fa-camera"></i>Photo: B-axis printhead mount (CAD or real)</div>
+    <div class="sd-photo-slot"><i class="fas fa-camera"></i>Photo: wiring to the Big Dipper board</div>
+    <div class="sd-photo-slot"><i class="fas fa-camera"></i>Photo or video: a tilted-nozzle test print</div>
+  </div>
+</div>
+
+<!-- MY ROLE -->
+<div class="sd-section">
+  <div style="margin-bottom:24px"><h2 class="sd-h2">My Role</h2></div>
+  <ul class="sd-list">
+    <li>Lead Team Saint F Studios across the electrical, mechanical and software subteams.</li>
+    <li>[Confirm: which hardware parts you designed yourself]</li>
+    <li>[Confirm: your share of the slicer code]</li>
+  </ul>
+</div>
+
+<!-- FOOTER NAV -->
+<div class="sd-footer-nav">
+  <a href="../projects.html" class="all-projects"><i class="fas fa-arrow-left"></i> All Projects</a>
+  <div style="text-align:right">
+    <div class="next-label">Next Project</div>
+    <a href="bevameter.html" class="next-link">Vehicle-Mounted Bevameter <i class="fas fa-arrow-right"></i></a>
+  </div>
+</div>
+
+<!-- SITE FOOTER -->
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="https://linkedin.com/in/jstfleur" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+    <a href="https://github.com/SaintFStudios" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+    <a href="https://3dprintclub.org" target="_blank"><i class="fas fa-print"></i> 3D Print Club</a>
+    <a href="mailto:Jeremiahstfleur@ufl.edu"><i class="fas fa-envelope"></i> Email</a>
+  </div>
+  <p>&copy; <span id="currentYear"></span> Jeremiah St. Fleur</p>
+</footer>
+
+<script>
+  document.getElementById('currentYear').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
