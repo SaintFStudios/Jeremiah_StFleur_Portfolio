@@ -57,6 +57,11 @@
     .fx-carousel-dots button { width: 8px; height: 8px; border-radius: 50%; border: none; background: #dee2e6; cursor: pointer; padding: 0; transition: background 0.2s; }
     .fx-carousel-dots button.active { background: #1e3a5f; }
 
+    .fx-model-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .fx-model-tabs button { font: 600 0.82rem 'Outfit', sans-serif; padding: 8px 16px; border-radius: 30px; border: 1px solid #1e3a5f; background: white; color: #1e3a5f; cursor: pointer; }
+    .fx-model-tabs button.active { background: #1e3a5f; color: white; }
+    .fx-model { display: block; width: 100%; height: 520px; background: #ffffff; border: 1px solid #dee2e6; border-radius: 10px; }
+
     .fx-specs-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
     .fx-spec-card { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 10px; padding: 20px 18px; border-top: 3px solid #d35400; }
     .fx-spec-card .s-label { font: 600 0.7rem 'JetBrains Mono', monospace; color: #718096; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
@@ -151,6 +156,7 @@
         <span>Custom Multiplane Slicer</span>
         <span>Non-Planar Printing</span>
       </div>
+      <a href="https://github.com/SaintFStudios/Slicer" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:10px 18px;border-radius:30px;background:#f39c12;color:#0d1b2e;font:600 0.85rem 'Outfit',sans-serif;text-decoration:none"><i class="fab fa-github"></i> 4-Axis Slicer on GitHub</a>
     </div>
   </div>
 
@@ -165,6 +171,12 @@
         <div class="fx-img-cap">B-axis stepper + extruder housing &mdash; Fusion 360 assembly</div>
       </div>
     </div>
+  </div>
+
+  <!-- RESEARCH CONTEXT -->
+  <div class="fx-section" style="padding-top:0">
+    <h2 class="fx-h2">Research Context</h2>
+    <p style="font:400 1.05rem 'Outfit',sans-serif;color:#4a5568;line-height:1.9;max-width:760px">This printer is one piece of my broader research into additive manufacturing techniques. I'm exploring how non-planar, multi-angle printing can put layer lines where they help a part instead of where a flat slicer forces them.</p>
   </div>
 
   <!-- BUILD GALLERY -->
@@ -201,6 +213,18 @@
       <button aria-label="Slide 3"></button>
       <button aria-label="Slide 4"></button>
     </div>
+  </div>
+
+  <!-- 3D MODELS -->
+  <div class="fx-section">
+    <h2 class="fx-h2">Explore the CAD</h2>
+    <p style="font:400 0.9rem 'Outfit',sans-serif;color:#718096;margin-bottom:18px">Drag to rotate, scroll or pinch to zoom.</p>
+    <div class="fx-model-tabs">
+      <button class="active" aria-pressed="true" data-src="../models/4-axis-printer/extruder-assembly.glb" data-alt="B-axis extruder assembly">Extruder Assembly</button>
+      <button aria-pressed="false" data-src="../models/4-axis-printer/b-axis-mount.glb" data-alt="Hot end stepper motor attachment">Stepper Attachment</button>
+      <button aria-pressed="false" data-src="../models/4-axis-printer/board-enclosure.glb" data-alt="Mainboard enclosure">Board Enclosure</button>
+    </div>
+    <model-viewer id="fxModel" class="fx-model" src="../models/4-axis-printer/extruder-assembly.glb" alt="B-axis extruder assembly" camera-controls touch-action="pan-y" camera-orbit="35deg 70deg auto" shadow-intensity="0" environment-image="neutral" tone-mapping="neutral" exposure="0.8" loading="lazy"></model-viewer>
   </div>
 
   <!-- VIDEO -->
@@ -356,6 +380,20 @@
       document.getElementById('fxPrev').addEventListener('click', function () { goTo(current - 1); });
       document.getElementById('fxNext').addEventListener('click', function () { goTo(current + 1); });
       dots.forEach(function (d, i) { d.addEventListener('click', function () { goTo(i); }); });
+    })();
+  </script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+  <script>
+    (function () {
+      var viewer = document.getElementById('fxModel');
+      var tabs = document.querySelectorAll('.fx-model-tabs button');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) { t.classList.toggle('active', t === tab); t.setAttribute('aria-pressed', t === tab); });
+          viewer.src = tab.dataset.src;
+          viewer.alt = tab.dataset.alt;
+        });
+      });
     })();
   </script>
 </body>
