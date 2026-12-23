@@ -27,6 +27,7 @@ projects/
   robotic-arm.html
   potato-slicer.html
   mil-rover.html
+  4-axis-printer.html
   apollo.html
 
 teams/
@@ -106,6 +107,7 @@ All cards use `data-category="..."` for JS filter. Categories in use:
 | Robotic Arm | projects/robotic-arm.html | robotics design |
 | Potato Slicer | projects/potato-slicer.html | design academic |
 | MIL Rover (TerraGator) | projects/mil-rover.html | robotics research |
+| 4-Axis 3D Printer | projects/4-axis-printer.html | robotics design |
 | Apollo (placeholder) | projects/apollo.html | design |
 | High-Strike | teams/high-strike.html | design academic |
 
@@ -114,6 +116,7 @@ All cards use `data-category="..."` for JS filter. Categories in use:
 |------|------|--------|
 | High-Strike Group Project | teams/high-strike.html | Done |
 | TerraGator — MIL | teams/terragator.html | Done |
+| 4-Axis 3D Printer | projects/4-axis-printer.html (linked directly, no teams/ wrapper) | In Progress |
 
 ## Footer (all pages)
 Links: LinkedIn (`linkedin.com/in/jstfleur`), GitHub (`github.com`), 3D Print Club (`3dprintclub.org`), Email (`Jeremiahstfleur@ufl.edu`)

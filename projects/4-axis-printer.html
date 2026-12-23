@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4-Axis 3D Printer &mdash; Jeremiah St. Fleur</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body { font-family: 'Outfit', sans-serif; }
+
+    .fx-nav { background: rgba(30,58,95,0.97); padding: 18px 48px; display: flex; align-items: center; justify-content: space-between; }
+    .fx-nav .logo { font: 800 1.4rem 'Outfit', sans-serif; color: #f39c12; letter-spacing: -0.02em; text-decoration: none; }
+    .fx-nav .logo span { color: #4a90e2; }
+    .fx-nav .nav-links { display: flex; gap: 28px; align-items: center; }
+    .fx-nav .nav-links a { font: 500 0.9rem 'Outfit', sans-serif; color: rgba(255,255,255,0.65); text-decoration: none; transition: color 0.2s; }
+    .fx-nav .nav-links a:hover { color: #fff; }
+    .fx-nav .nav-links a.active { color: #f39c12; padding-bottom: 3px; border-bottom: 2px solid #f39c12; }
+
+    .fx-hero { position: relative; overflow: hidden; min-height: 380px; display: flex; flex-direction: column; justify-content: flex-end; }
+    .fx-hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+    .fx-hero .overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(13,27,46,0.93) 0%, rgba(30,58,95,0.87) 60%, rgba(44,82,130,0.75) 100%); }
+    .fx-hero .content { position: relative; padding: 56px 48px 48px; }
+    .fx-hero .back-link { display: flex; align-items: center; gap: 6px; font: 500 0.82rem 'Outfit', sans-serif; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 22px; width: fit-content; }
+    .fx-hero .back-link:hover { color: rgba(255,255,255,0.8); }
+    .fx-hero .label { color: #f39c12; font: 500 0.88rem 'Outfit', sans-serif; display: flex; align-items: center; gap: 6px; font-style: italic; margin-bottom: 14px; }
+    .fx-hero h1 { font: 800 2.8rem 'Outfit', sans-serif; letter-spacing: -0.03em; line-height: 1.1; color: white; margin-bottom: 6px; }
+    .fx-hero .subtitle { font: 400 1rem 'Outfit', sans-serif; color: rgba(243,156,18,0.85); margin-bottom: 14px; }
+    .fx-hero p { font: 400 0.97rem 'Outfit', sans-serif; color: rgba(255,255,255,0.8); max-width: 580px; line-height: 1.65; margin-bottom: 20px; }
+    .fx-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .fx-meta span { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.8); font: 500 0.82rem 'Outfit', sans-serif; padding: 6px 14px; border-radius: 30px; display: flex; align-items: center; gap: 6px; }
+    .fx-meta span i { color: #f39c12; }
+    .fx-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .fx-tags span { background: rgba(243,156,18,0.18); border: 1px solid rgba(243,156,18,0.35); color: #f39c12; font: 600 0.76rem 'Outfit', sans-serif; padding: 4px 12px; border-radius: 20px; }
+
+    .fx-section { padding: 60px 48px; }
+    .fx-section-light { background: #f0f6fb; padding: 60px 48px; }
+    .fx-h2 { font: 700 1.55rem 'Outfit', sans-serif; color: #1e3a5f; letter-spacing: -0.02em; margin-bottom: 16px; }
+
+    .fx-overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: center; }
+    .fx-overview-grid p { font: 400 1.05rem 'Outfit', sans-serif; color: #4a5568; line-height: 1.9; margin-bottom: 0; }
+    .fx-img-card { border-radius: 10px; overflow: hidden; box-shadow: 0 8px 32px rgba(30,58,95,0.14); border: 1px solid #dee2e6; }
+    .fx-img-card img { width: 100%; height: 320px; object-fit: contain; background: #f8f9fa; display: block; }
+    .fx-img-cap { padding: 10px 16px; background: #f8f9fa; font: 400 0.78rem 'JetBrains Mono', monospace; color: #718096; border-top: 1px solid #dee2e6; }
+
+    .fx-carousel { position: relative; overflow: hidden; border-radius: 10px; border: 1px solid #dee2e6; }
+    .fx-carousel-track { display: flex; transition: transform 0.4s ease; }
+    .fx-carousel-track figure { min-width: 100%; margin: 0; background: #0d1117; overflow: hidden; }
+    .fx-carousel-track figure img { width: 100%; height: 420px; object-fit: contain; background: #0d1117; display: block; }
+    .fx-carousel-track figure figcaption { padding: 10px 14px; font: 400 0.75rem 'JetBrains Mono', monospace; color: #718096; border-top: 1px solid #dee2e6; background: #fff; }
+    .fx-carousel-btn { position: absolute; top: calc(50% - 16px); transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; background: #1e3a5f; border: none; color: white; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2; box-shadow: 0 2px 8px rgba(0,0,0,0.25); transition: background 0.2s; }
+    .fx-carousel-btn:hover { background: #d35400; }
+    .fx-carousel-btn.prev { left: 10px; }
+    .fx-carousel-btn.next { right: 10px; }
+    .fx-carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+    .fx-carousel-dots button { width: 8px; height: 8px; border-radius: 50%; border: none; background: #dee2e6; cursor: pointer; padding: 0; transition: background 0.2s; }
+    .fx-carousel-dots button.active { background: #1e3a5f; }
+
+    .fx-specs-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .fx-spec-card { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 10px; padding: 20px 18px; border-top: 3px solid #d35400; }
+    .fx-spec-card .s-label { font: 600 0.7rem 'JetBrains Mono', monospace; color: #718096; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+    .fx-spec-card .s-value { font: 700 1.05rem 'Outfit', sans-serif; color: #1e3a5f; margin-bottom: 3px; }
+    .fx-spec-card .s-sub { font: 400 0.8rem 'Outfit', sans-serif; color: #718096; }
+
+    .fx-docs-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .fx-doc-card { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 10px; padding: 22px 20px; }
+    .fx-doc-card .d-label { font: 600 0.7rem 'JetBrains Mono', monospace; color: #d35400; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
+    .fx-doc-card ul { list-style: none; }
+    .fx-doc-card ul li { font: 400 0.86rem 'Outfit', sans-serif; color: #4a5568; padding: 5px 0 5px 16px; position: relative; border-bottom: 1px dashed #dee2e6; line-height: 1.5; }
+    .fx-doc-card ul li:last-child { border-bottom: none; }
+    .fx-doc-card ul li::before { content: ''; position: absolute; left: 0; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: #f39c12; }
+    .fx-doc-card ul li strong { color: #1e3a5f; }
+
+    .fx-gates { display: flex; flex-direction: column; gap: 10px; }
+    .fx-gate { display: grid; grid-template-columns: 110px 1fr; gap: 18px; background: white; border: 1px solid #dee2e6; border-radius: 10px; padding: 16px 20px; align-items: center; }
+    .fx-gate.done { border-left: 4px solid #2f9e44; }
+    .fx-gate.active { border-left: 4px solid #f39c12; }
+    .fx-gate.pending { border-left: 4px solid #dee2e6; }
+    .fx-gate .g-status { font: 700 0.72rem 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.06em; }
+    .fx-gate.done .g-status { color: #2f9e44; }
+    .fx-gate.active .g-status { color: #d35400; }
+    .fx-gate.pending .g-status { color: #a0aec0; }
+    .fx-gate .g-title { font: 600 0.95rem 'Outfit', sans-serif; color: #1e3a5f; }
+    .fx-gate .g-sub { font: 400 0.82rem 'Outfit', sans-serif; color: #718096; margin-top: 2px; }
+
+    .fx-video-card { border: 1px solid #dee2e6; border-radius: 10px; overflow: hidden; background: #0d1b2e; }
+    .fx-video-card .v-header { padding: 10px 16px; display: flex; align-items: center; gap: 8px; }
+    .fx-video-card .v-header span { font: 400 0.75rem 'JetBrains Mono', monospace; color: rgba(255,255,255,0.45); }
+    .fx-video-card .v-header i { color: #f39c12; font-size: 0.8rem; }
+
+    .fx-bom { border: 1px solid #dee2e6; border-radius: 10px; overflow: hidden; }
+    .fx-bom .bom-header { display: grid; grid-template-columns: 60px 1fr 130px; background: #1e3a5f; padding: 12px 20px; }
+    .fx-bom .bom-header div { font: 600 0.7rem 'JetBrains Mono', monospace; color: rgba(255,255,255,0.45); text-transform: uppercase; }
+    .fx-bom .bom-row { display: grid; grid-template-columns: 60px 1fr 130px; padding: 13px 20px; border-top: 1px solid #dee2e6; background: white; align-items: center; }
+    .fx-bom .bom-qty { font: 600 0.85rem 'JetBrains Mono', monospace; color: #d35400; }
+    .fx-bom .bom-part { font: 500 0.92rem 'Outfit', sans-serif; color: #1e3a5f; }
+    .fx-bom .bom-cat { font: 400 0.78rem 'Outfit', sans-serif; color: #718096; background: #f0f6fb; padding: 3px 10px; border-radius: 20px; width: fit-content; }
+
+    .fx-footer-nav { background: #f0f6fb; padding: 36px 48px; display: flex; justify-content: space-between; align-items: center; border-top: 3px solid #1e3a5f; }
+    .fx-footer-nav .all-projects { display: flex; align-items: center; gap: 8px; font: 600 0.88rem 'Outfit', sans-serif; color: #4a90e2; text-decoration: none; }
+    .fx-footer-nav .all-projects:hover { color: #1e3a5f; }
+    .fx-footer-nav .next-label { font: 400 0.72rem 'JetBrains Mono', monospace; color: #718096; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .fx-footer-nav .next-link { font: 700 0.95rem 'Outfit', sans-serif; color: #1e3a5f; display: flex; align-items: center; gap: 6px; justify-content: flex-end; text-decoration: none; }
+    .fx-footer-nav .next-link:hover { color: #d35400; }
+    .fx-footer-nav .next-link i { color: #d35400; font-size: 0.82rem; }
+
+    .site-footer { background: #0d1b2e; padding: 32px 48px; text-align: center; }
+    .site-footer .footer-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 12px; }
+    .site-footer .footer-links a { font: 500 0.85rem 'Outfit', sans-serif; color: rgba(255,255,255,0.5); text-decoration: none; }
+    .site-footer .footer-links a:hover { color: #f39c12; }
+    .site-footer p { font: 400 0.78rem 'Outfit', sans-serif; color: rgba(255,255,255,0.25); }
+
+    @media (max-width: 900px) {
+      .fx-nav { padding: 16px 24px; }
+      .fx-hero .content { padding: 40px 24px 32px; }
+      .fx-overview-grid { grid-template-columns: 1fr; gap: 24px; }
+      .fx-specs-grid { grid-template-columns: 1fr 1fr; }
+      .fx-docs-grid { grid-template-columns: 1fr; }
+      .fx-gate { grid-template-columns: 1fr; gap: 4px; }
+      .fx-section, .fx-section-light { padding: 40px 24px; }
+      .fx-bom .bom-header, .fx-bom .bom-row { grid-template-columns: 50px 1fr 90px; }
+      .fx-footer-nav { padding: 28px 24px; flex-direction: column; gap: 16px; align-items: flex-start; }
+    }
+    @media (max-width: 580px) {
+      .fx-nav .nav-links { display: none; }
+      .fx-specs-grid { grid-template-columns: 1fr; }
+      .fx-hero h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="fx-nav">
+    <a href="../index.html" class="logo">J<span>.</span>StFleur</a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html" class="active">Projects</a>
+      <a href="../teams.html">Teams</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="fx-hero">
+    <img class="bg" src="../images/4-axis-printer/prototype-full-assembly.png" alt="">
+    <div class="overlay"></div>
+    <div class="content">
+      <a href="../projects.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Projects</a>
+      <div class="label"><i class="fas fa-cubes"></i> 3D Print &amp; Design Club &mdash; Team Saint F Studios</div>
+      <h1>4-Axis 3D Printer</h1>
+      <div class="subtitle">Custom B-Axis Retrofit of a Creality Ender 3 Max Neo</div>
+      <p>Leading a club-wide build that adds a 4th axis &mdash; a B-axis stepper on the X-carriage that rotates the extruder around Y &mdash; to a stock Ender 3 Max Neo. Running on a FYSETC Big Dipper (RepRap Firmware), with a custom multiplane slicer in development to generate G-code with rotated nozzle angles per zone.</p>
+      <div class="fx-meta">
+        <span><i class="fas fa-calendar"></i> Jan 2026 &ndash; Present</span>
+        <span><i class="fas fa-tag"></i> Robotics &amp; Additive Manufacturing</span>
+        <span><i class="fas fa-users"></i> 3D Print &amp; Design Club</span>
+      </div>
+      <div class="fx-tags">
+        <span>B-Axis Motion</span>
+        <span>FYSETC Big Dipper</span>
+        <span>RepRap Firmware</span>
+        <span>Custom Multiplane Slicer</span>
+        <span>Non-Planar Printing</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="fx-section">
+    <div class="fx-overview-grid">
+      <div>
+        <p>Standard FDM printers slice everything into flat layers parallel to the bed &mdash; which means the bond between layers is always the weakest axis of the part. This project adds a B-axis: a stepper motor mounted on the X-carriage that rotates the entire extruder around the Y axis, so the nozzle can tilt to match the geometry instead of fighting it. That lets layer lines follow the load path on non-planar prints rather than stacking perpendicular to it. The hardware runs on a FYSETC Big Dipper &mdash; a Duet3 Mini5+ clone with 7 onboard stepper drivers &mdash; flashed with RepRap Firmware, and will be driven by a custom Python multiplane slicer, now in development on top of FullControlXYZ, that assigns each zone of a model its own cutting plane and nozzle angle.</p>
+      </div>
+      <div class="fx-img-card">
+        <img src="../images/4-axis-printer/b-axis-extruder-cad-01.png" alt="B-axis stepper and extruder housing CAD assembly">
+        <div class="fx-img-cap">B-axis stepper + extruder housing &mdash; Fusion 360 assembly</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUILD GALLERY -->
+  <div class="fx-section-light">
+    <div style="margin-bottom:32px">
+      <h2 class="fx-h2">Hardware &amp; Build</h2>
+    </div>
+
+    <div class="fx-carousel" id="fxCarousel">
+      <div class="fx-carousel-track" id="fxTrack">
+        <figure>
+          <img src="../images/4-axis-printer/prototype-full-assembly.png" alt="Prototype 1 full assembly on the Ender 3 Max Neo frame">
+          <figcaption>Prototype 1 &mdash; full gantry assembled on the Ender 3 Max Neo frame</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/4-axis-printer/b-axis-mount-carriage.png" alt="B-axis mount installed on the X-carriage">
+          <figcaption>B-axis stepper + extruder mount installed on the X-carriage</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/4-axis-printer/b-axis-extruder-cad-01.png" alt="B-axis extruder housing CAD, angle 1">
+          <figcaption>B-axis motor &amp; extruder housing &mdash; CAD, isometric</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/4-axis-printer/big-dipper-wiring.png" alt="FYSETC Big Dipper board wired in the electronics enclosure">
+          <figcaption>FYSETC Big Dipper &mdash; wired and mounted in the electronics enclosure</figcaption>
+        </figure>
+      </div>
+      <button class="fx-carousel-btn prev" id="fxPrev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+      <button class="fx-carousel-btn next" id="fxNext" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+    </div>
+    <div class="fx-carousel-dots" id="fxDots">
+      <button class="active" aria-label="Slide 1"></button>
+      <button aria-label="Slide 2"></button>
+      <button aria-label="Slide 3"></button>
+      <button aria-label="Slide 4"></button>
+    </div>
+  </div>
+
+  <!-- VIDEO -->
+  <div class="fx-section">
+    <div style="margin-bottom:26px">
+      <h2 class="fx-h2">Project Overview</h2>
+      <p style="font:400 0.9rem 'Outfit',sans-serif;color:#718096;margin-top:6px">A video look at the 4-axis build</p>
+    </div>
+    <div class="fx-video-card">
+      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden">
+        <iframe src="https://www.youtube.com/embed/N_LGp1Acazc" title="4-Axis 3D Printer Project Overview" style="position:absolute;inset:0;width:100%;height:100%;border:none" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="v-header">
+        <i class="fas fa-video"></i>
+        <span>Project overview video</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TECH SPECS -->
+  <div class="fx-section" style="background:#f8f9fa">
+    <div style="margin-bottom:32px">
+      <h2 class="fx-h2">Platform Specifications</h2>
+    </div>
+    <div class="fx-specs-grid">
+      <div class="fx-spec-card">
+        <div class="s-label">Base Printer</div>
+        <div class="s-value">Ender 3 Max Neo</div>
+        <div class="s-sub">300 &times; 300 &times; 320 mm build volume</div>
+      </div>
+      <div class="fx-spec-card">
+        <div class="s-label">4th Axis (B)</div>
+        <div class="s-value">X-Carriage Stepper</div>
+        <div class="s-sub">Rotates the extruder about Y</div>
+      </div>
+      <div class="fx-spec-card">
+        <div class="s-label">Controller Board</div>
+        <div class="s-value">FYSETC Big Dipper</div>
+        <div class="s-sub">Duet3 Mini5+ clone, 32-bit, 7 stepper drivers</div>
+      </div>
+      <div class="fx-spec-card">
+        <div class="s-label">Firmware</div>
+        <div class="s-value">RepRap Firmware</div>
+        <div class="s-sub">RRF config on the Big Dipper</div>
+      </div>
+      <div class="fx-spec-card">
+        <div class="s-label">Slicer</div>
+        <div class="s-value">Custom Python Slicer</div>
+        <div class="s-sub">Multiplane, built on FullControlXYZ</div>
+      </div>
+      <div class="fx-spec-card">
+        <div class="s-label">Phase</div>
+        <div class="s-value">Prototype 1 Complete</div>
+        <div class="s-sub">Active slicer development</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBTEAMS -->
+  <div class="fx-section">
+    <div style="margin-bottom:26px">
+      <h2 class="fx-h2">Subteams</h2>
+      <p style="font:400 0.9rem 'Outfit',sans-serif;color:#718096;margin-top:6px">Three subteams own the build end-to-end &mdash; electrical, mechanical, and software</p>
+    </div>
+    <div class="fx-docs-grid">
+      <div class="fx-doc-card">
+        <div class="d-label">Electrical</div>
+        <ul>
+          <li><strong>Rewire:</strong> Map stock Ender 3 wiring to the Big Dipper pinout</li>
+          <li><strong>B-axis:</strong> Mount and wire the B-axis stepper on the X-carriage</li>
+          <li><strong>I/O:</strong> Wire endstops, thermistors, and fans to the new board</li>
+          <li><strong>Safety:</strong> Verify every connection before first power-on</li>
+        </ul>
+      </div>
+      <div class="fx-doc-card">
+        <div class="d-label">Mechanical</div>
+        <ul>
+          <li><strong>Design:</strong> B-axis motor bracket for the X-carriage in Fusion 360</li>
+          <li><strong>Test fit:</strong> Print and check clearance across the full X/Y/Z envelope</li>
+          <li><strong>Balance:</strong> Center the extruder assembly on the B-axis rotation point</li>
+          <li><strong>Iterate:</strong> Tune tolerances until motion is smooth and repeatable</li>
+        </ul>
+      </div>
+      <div class="fx-doc-card">
+        <div class="d-label">Software</div>
+        <ul>
+          <li><strong>Extend:</strong> Add B-axis rotation commands to FullControlXYZ</li>
+          <li><strong>Zone slicing:</strong> Each geometry zone gets its own cutting plane and nozzle angle</li>
+          <li><strong>Validate:</strong> Generate and simulate G-code before it ever reaches the printer</li>
+          <li><strong>Test:</strong> Run sliced files on hardware, iterate to first clean print</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- GATES -->
+  <div class="fx-section-light">
+    <div style="margin-bottom:26px">
+      <h2 class="fx-h2">Gating Our Progress</h2>
+      <p style="font:400 0.9rem 'Outfit',sans-serif;color:#718096;margin-top:6px">Each gate has to clear before the next one starts &mdash; no jumping ahead</p>
+    </div>
+    <div class="fx-gates">
+      <div class="fx-gate done">
+        <div><div class="g-status">Gate 0 &mdash; Done</div></div>
+        <div><div class="g-title">Prototype 1</div><div class="g-sub">Ender 3 Max Neo 4-axis prototype built</div></div>
+      </div>
+      <div class="fx-gate active">
+        <div><div class="g-status">Gate 1 &mdash; Next</div></div>
+        <div><div class="g-title">Rewire to Big Dipper</div><div class="g-sub">Full wiring map, all axes confirmed before first power-on</div></div>
+      </div>
+      <div class="fx-gate pending">
+        <div><div class="g-status">Gate 2 &mdash; Pending</div></div>
+        <div><div class="g-title">B-Axis Motion Confirmed</div><div class="g-sub">Clean jogging in RRF, no binding, correct steps/degree calculated</div></div>
+      </div>
+      <div class="fx-gate pending">
+        <div><div class="g-status">Gate 3 &mdash; Pending</div></div>
+        <div><div class="g-title">Slicer Generates Valid G-Code</div><div class="g-sub">At least one zone with a rotated nozzle angle, simulatable output</div></div>
+      </div>
+      <div class="fx-gate pending">
+        <div><div class="g-status">Gate 4 &mdash; Pending</div></div>
+        <div><div class="g-title">First Successful 4-Axis Print</div><div class="g-sub">Completed test print using at least two different nozzle angles</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOM -->
+  <div class="fx-section">
+    <div style="margin-bottom:28px">
+      <h2 class="fx-h2">Bill of Materials</h2>
+    </div>
+    <div class="fx-bom">
+      <div class="bom-header">
+        <div>Qty</div>
+        <div>Component</div>
+        <div>Category</div>
+      </div>
+      <div class="bom-row"><div class="bom-qty">&times;1</div><div class="bom-part">Creality Ender 3 Max Neo (base printer)</div><div class="bom-cat">Platform</div></div>
+      <div class="bom-row"><div class="bom-qty">&times;1</div><div class="bom-part">FYSETC Big Dipper (Duet3 Mini5+ clone, 7 drivers)</div><div class="bom-cat">Electronics</div></div>
+      <div class="bom-row"><div class="bom-qty">&times;1</div><div class="bom-part">B-Axis Stepper Motor (X-carriage mounted)</div><div class="bom-cat">Actuation</div></div>
+      <div class="bom-row"><div class="bom-qty">&times;1</div><div class="bom-part">3D-Printed B-Axis Motor Bracket</div><div class="bom-cat">Mechanical</div></div>
+      <div class="bom-row"><div class="bom-qty">&times;1</div><div class="bom-part">3D-Printed Extruder Housing (rotating)</div><div class="bom-cat">Mechanical</div></div>
+      <div class="bom-row"><div class="bom-qty">&times;1</div><div class="bom-part">RepRap Firmware (RRF) Configuration</div><div class="bom-cat">Firmware</div></div>
+      <div class="bom-row"><div class="bom-qty">&times;1</div><div class="bom-part">Custom Python Multiplane Slicer</div><div class="bom-cat">Software</div></div>
+    </div>
+    <div style="margin-top:18px">
+      <a href="https://github.com/SaintFStudios/Slicer" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i> Slicer Repo</a>
+    </div>
+  </div>
+
+  <!-- FOOTER NAV -->
+  <div class="fx-footer-nav">
+    <a href="../projects.html" class="all-projects"><i class="fas fa-arrow-left"></i> All Projects</a>
+    <div style="text-align:right">
+      <div class="next-label">Next Project</div>
+      <a href="potato-slicer.html" class="next-link">Potato Slicer CAD Design <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+
+  <!-- SITE FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/jstfleur" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+      <a href="https://github.com/SaintFStudios" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+      <a href="https://3dprintclub.org" target="_blank"><i class="fas fa-print"></i> 3D Print Club</a>
+      <a href="mailto:Jeremiahstfleur@ufl.edu"><i class="fas fa-envelope"></i> Email</a>
+    </div>
+    <p>&copy; <span id="currentYear"></span> Jeremiah St. Fleur</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    (function () {
+      var track = document.getElementById('fxTrack');
+      var dots = document.querySelectorAll('#fxDots button');
+      var current = 0;
+      var total = dots.length;
+      function goTo(i) {
+        current = (i + total) % total;
+        track.style.transform = 'translateX(-' + (current * 100) + '%)';
+        dots.forEach(function (d, idx) { d.classList.toggle('active', idx === current); });
+      }
+      document.getElementById('fxPrev').addEventListener('click', function () { goTo(current - 1); });
+      document.getElementById('fxNext').addEventListener('click', function () { goTo(current + 1); });
+      dots.forEach(function (d, i) { d.addEventListener('click', function () { goTo(i); }); });
+    })();
+  </script>
+</body>
+</html>
