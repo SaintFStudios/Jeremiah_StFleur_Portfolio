@@ -72,18 +72,6 @@
     .fx-doc-card ul li::before { content: ''; position: absolute; left: 0; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: #f39c12; }
     .fx-doc-card ul li strong { color: #1e3a5f; }
 
-    .fx-gates { display: flex; flex-direction: column; gap: 10px; }
-    .fx-gate { display: grid; grid-template-columns: 110px 1fr; gap: 18px; background: white; border: 1px solid #dee2e6; border-radius: 10px; padding: 16px 20px; align-items: center; }
-    .fx-gate.done { border-left: 4px solid #2f9e44; }
-    .fx-gate.active { border-left: 4px solid #f39c12; }
-    .fx-gate.pending { border-left: 4px solid #dee2e6; }
-    .fx-gate .g-status { font: 700 0.72rem 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.06em; }
-    .fx-gate.done .g-status { color: #2f9e44; }
-    .fx-gate.active .g-status { color: #d35400; }
-    .fx-gate.pending .g-status { color: #a0aec0; }
-    .fx-gate .g-title { font: 600 0.95rem 'Outfit', sans-serif; color: #1e3a5f; }
-    .fx-gate .g-sub { font: 400 0.82rem 'Outfit', sans-serif; color: #718096; margin-top: 2px; }
-
     .fx-video-card { border: 1px solid #dee2e6; border-radius: 10px; overflow: hidden; background: #0d1b2e; }
     .fx-video-card .v-header { padding: 10px 16px; display: flex; align-items: center; gap: 8px; }
     .fx-video-card .v-header span { font: 400 0.75rem 'JetBrains Mono', monospace; color: rgba(255,255,255,0.45); }
@@ -117,7 +105,6 @@
       .fx-overview-grid { grid-template-columns: 1fr; gap: 24px; }
       .fx-specs-grid { grid-template-columns: 1fr 1fr; }
       .fx-docs-grid { grid-template-columns: 1fr; }
-      .fx-gate { grid-template-columns: 1fr; gap: 4px; }
       .fx-section, .fx-section-light { padding: 40px 24px; }
       .fx-bom .bom-header, .fx-bom .bom-row { grid-template-columns: 50px 1fr 90px; }
       .fx-footer-nav { padding: 28px 24px; flex-direction: column; gap: 16px; align-items: flex-start; }
@@ -309,38 +296,8 @@
     </div>
   </div>
 
-  <!-- GATES -->
-  <div class="fx-section-light">
-    <div style="margin-bottom:26px">
-      <h2 class="fx-h2">Gating Our Progress</h2>
-      <p style="font:400 0.9rem 'Outfit',sans-serif;color:#718096;margin-top:6px">Each gate has to clear before the next one starts &mdash; no jumping ahead</p>
-    </div>
-    <div class="fx-gates">
-      <div class="fx-gate done">
-        <div><div class="g-status">Gate 0 &mdash; Done</div></div>
-        <div><div class="g-title">Prototype 1</div><div class="g-sub">Ender 3 Max Neo 4-axis prototype built</div></div>
-      </div>
-      <div class="fx-gate active">
-        <div><div class="g-status">Gate 1 &mdash; Next</div></div>
-        <div><div class="g-title">Rewire to Big Dipper</div><div class="g-sub">Full wiring map, all axes confirmed before first power-on</div></div>
-      </div>
-      <div class="fx-gate pending">
-        <div><div class="g-status">Gate 2 &mdash; Pending</div></div>
-        <div><div class="g-title">B-Axis Motion Confirmed</div><div class="g-sub">Clean jogging in RRF, no binding, correct steps/degree calculated</div></div>
-      </div>
-      <div class="fx-gate pending">
-        <div><div class="g-status">Gate 3 &mdash; Pending</div></div>
-        <div><div class="g-title">Slicer Generates Valid G-Code</div><div class="g-sub">At least one zone with a rotated nozzle angle, simulatable output</div></div>
-      </div>
-      <div class="fx-gate pending">
-        <div><div class="g-status">Gate 4 &mdash; Pending</div></div>
-        <div><div class="g-title">First Successful 4-Axis Print</div><div class="g-sub">Completed test print using at least two different nozzle angles</div></div>
-      </div>
-    </div>
-  </div>
-
   <!-- BOM -->
-  <div class="fx-section">
+  <div class="fx-section-light">
     <div style="margin-bottom:28px">
       <h2 class="fx-h2">Bill of Materials</h2>
     </div>
