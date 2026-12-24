@@ -93,7 +93,7 @@ Home | Projects | Teams | Contact
 ## Education Block (index.html)
 - University of Florida — B.S. Mechanical Engineering
 - GPA: 3.72 / 4.00
-- Status: Rising Senior — Expected Graduation: Aug 2027
+- Status: Rising Senior — Expected Graduation: Dec 2027
 - Coursework: Design & Manufacturing Lab, Circuits & Electronic Circuits I, Signals & Controls, Robot Geometry
 
 ## Projects (projects.html + individual pages)
