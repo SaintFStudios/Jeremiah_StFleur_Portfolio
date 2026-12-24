@@ -694,3 +694,38 @@ a.team-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover)
 @media (max-width: 992px) {
   .gallery-grid { columns: 2; }
 }
+
+/* ============ CAD FIGURES + 3D VIEWER (bevameter page) ============ */
+.media-figure.cad { background: #fff; }
+.media-figure.cad img { height: 380px; object-fit: contain; padding: 14px; }
+.media-figure.cad.tall img { height: 520px; }
+.media-figure.cad.wide img { height: auto; padding: 0; }
+.media-figure.cad:hover img { transform: none; }
+
+.viewer-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 12px; }
+.viewer-tabs button {
+  font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  padding: 8px 16px; border-radius: 20px; border: 1px solid var(--gray-border);
+  background: #fff; color: var(--primary-blue); transition: var(--transition);
+}
+.viewer-tabs button.active { background: var(--primary-orange); border-color: var(--primary-orange); color: #fff; }
+.cad-viewer {
+  display: block; width: 100%; height: 520px;
+  background: #fff; border: 1px solid var(--gray-border); border-radius: var(--radius);
+}
+
+.eq {
+  font-family: var(--mono); font-size: 0.88rem; text-align: center; overflow-x: auto;
+  background: var(--gray-light); border: 1px solid var(--gray-border); border-radius: var(--radius);
+  padding: 14px 12px; margin: 0 0 16px; line-height: 2;
+}
+.calc-wrap { overflow-x: auto; margin: 0 0 16px; }
+.calc-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.calc-table th, .calc-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--gray-border); }
+.calc-table th { color: var(--primary-blue); border-bottom: 2px solid var(--light-blue); }
+.calc-table td { color: var(--text-secondary); }
+
+@media (max-width: 600px) {
+  .media-grid.cads { grid-template-columns: 1fr; }
+  .cad-viewer { height: 420px; }
+}

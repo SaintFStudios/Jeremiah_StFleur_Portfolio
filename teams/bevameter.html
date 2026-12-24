@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bevameter | Jeremiah L. St. Fleur</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="container nav-inner">
+      <a href="../index.html" class="nav-logo">J<span>.</span>StFleur</a>
+      <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../teams.html" class="active">Teams</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="project-hero">
+    <div class="container">
+      <a href="../teams.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Teams</a>
+      <div class="hero-label"><i class="fas fa-ruler-combined"></i> EML4501 &mdash; Mechanical Engineering Design 2</div>
+      <h1>Bevameter <span>Soil Tester</span></h1>
+      <div class="project-meta">
+        <span><i class="fas fa-calendar"></i> Aug &ndash; Dec 2026</span>
+        <span><i class="fas fa-university"></i> University of Florida</span>
+        <span><i class="fas fa-users"></i> Vehicle 3 Design Team (5 members)</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="project-body-content">
+
+        <div class="tags" style="margin-bottom:24px;">
+          <span class="tag">Mechanical Design</span>
+          <span class="tag">Fusion 360</span>
+          <span class="tag">Torque Measurement</span>
+          <span class="tag">Welded Frame</span>
+          <span class="tag">Terramechanics</span>
+        </div>
+
+        <h3>About the Project</h3>
+        <p>A bevameter measures how soil behaves under a vehicle: how far a plate sinks under pressure, and how much shear the ground can take before it slips. Our team designed a tractor-mounted version that carries both tests on one frame behind a Category 2 three-point hitch.</p>
+
+        <figure class="media-figure cad tall">
+          <img src="../images/bevameter/full-assembly.jpg" alt="Full bevameter CAD assembly with frame, hitch, both test mechanisms and electronics box">
+          <figcaption>Full assembly</figcaption>
+        </figure>
+
+        <h3>My Contributions</h3>
+        <ul>
+          <li><strong>Shear Mechanism:</strong> Designed the drive that presses an annular grouser ring into the soil and turns it. A carriage on two guide tubes holds a closed-loop NEMA 34 stepper, a 50:1 planetary gearbox, and a shear shaft on two tapered roller bearings.</li>
+          <li><strong>Frame:</strong> Designed the two-bay welded steel tube frame, one bay for shear and one for pressure.</li>
+          <li><strong>Mechanism Mounting:</strong> Mounted the shear mechanism and the pressure-sinkage mechanism to the frame.</li>
+          <li><strong>Hitch Mount:</strong> Mounted the frame to the three-point hitch so test loads pass into the tractor.</li>
+        </ul>
+
+        <h3>Sizing the Shear Torque</h3>
+        <p>The drive starts with the soil. All values here are design calculations, using planning values for sand: cohesion c = 17.3 kPa and friction angle &phi; = 0.485 rad. The ring has a 184.0 mm outer and 145.4 mm inner diameter, pressed at p = 114 kPa.</p>
+        <div class="eq">
+          <div>A = &pi;/4 (d<sub>o</sub><sup>2</sup> &minus; d<sub>i</sub><sup>2</sup>) = 0.0100 m<sup>2</sup></div>
+          <div>r<sub>eff</sub> = 2(r<sub>o</sub><sup>3</sup> &minus; r<sub>i</sub><sup>3</sup>) / 3(r<sub>o</sub><sup>2</sup> &minus; r<sub>i</sub><sup>2</sup>) = 82.7 mm</div>
+          <div>&tau;<sub>max</sub> = c + p tan&phi; = 77.4 kPa</div>
+          <div>T = &tau;<sub>max</sub> A r<sub>eff</sub> = <strong>64.0 N&middot;m</strong></div>
+        </div>
+        <p>The normal load is F<sub>N</sub> = pA = 1.14 kN. The planned test pressures all need less than the design case:</p>
+        <div class="calc-wrap">
+          <table class="calc-table">
+            <thead><tr><th>Normal pressure</th><th>Normal load</th><th>Torque</th></tr></thead>
+            <tbody>
+              <tr><td>40 kPa</td><td>0.40 kN</td><td>31.7 N&middot;m</td></tr>
+              <tr><td>70 kPa</td><td>0.70 kN</td><td>44.8 N&middot;m</td></tr>
+              <tr><td>100 kPa</td><td>1.00 kN</td><td>57.9 N&middot;m</td></tr>
+              <tr><td>114 kPa (design)</td><td>1.14 kN</td><td>64.0 N&middot;m</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Checking the 50:1 Gear Ratio</h3>
+        <p>The ring turns at &omega;<sub>o</sub> = 0.002007 rad/s. Working back through the gearbox (&eta; = 0.94), jaw coupling (0.99) and shaft bearings (0.99):</p>
+        <div class="eq">
+          <div>&omega;<sub>m</sub> = i &omega;<sub>o</sub> = 0.100 rad/s = 0.958 rpm</div>
+          <div>T<sub>m</sub> = T / (i &eta;<sub>gb</sub> &eta;<sub>cp</sub> &eta;<sub>sh</sub>) = <strong>1.39 N&middot;m</strong></div>
+        </div>
+        <div class="calc-wrap">
+          <table class="calc-table">
+            <thead><tr><th>Check</th><th>Result</th><th>Compared to</th></tr></thead>
+            <tbody>
+              <tr><td>Motor torque</td><td>1.39 N&middot;m</td><td>12 N&middot;m holding (8.6&times; margin)</td></tr>
+              <tr><td>Gearbox output</td><td>64 N&middot;m</td><td>100 N&middot;m rating (1.56&times; margin)</td></tr>
+              <tr><td>Angle resolution</td><td>1.26&times;10<sup>&minus;4</sup> rad</td><td>1000 PPR encoder &times; 50; 0.010 mm at the ring</td></tr>
+              <tr><td>Gearbox backlash</td><td>5.82&times;10<sup>&minus;3</sup> rad</td><td>0.48 mm at the ring, over 150 mm of travel</td></tr>
+              <tr><td>Power</td><td>0.128 W to soil</td><td>0.147 W from supply (87.5%)</td></tr>
+              <tr><td>Test time</td><td>903 s</td><td>150 mm of shear travel</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The gearbox is the weak link, not the motor. The motor could push 12 &times; 50 &times; 0.94 = 564 N&middot;m into a 100 N&middot;m gearbox, so the test code has to stop on the load cell reading.</p>
+
+        <h3>The Floating Gearbox</h3>
+        <p>The soil torque is the number this half of the machine exists to measure. Instead of estimating it from motor current, we left the gearbox housing free to rotate and held it with a single torque arm against an S-type load cell. Whatever torque goes into the soil pushes back on the housing, and the cell reads it as a force.</p>
+        <p>The motor mounts to the carriage on its own frame, not to the gearbox, so the cell sees output torque minus the small input torque:</p>
+        <div class="eq"><div>F<sub>cell</sub> = T<sub>o</sub> (1 &minus; 1 / (i&eta;)) / R<sub>arm</sub></div></div>
+        <p>With a design torque T<sub>o</sub> = 64 N&middot;m, gear ratio i = 50, efficiency &eta; = 0.94 and arm R<sub>arm</sub> = 110 mm, the cell carries 569 N, 28% of its 2 kN capacity. The reading is about 98% of the output torque, a small correction that barely moves with gearbox efficiency. At the 100 N&middot;m gearbox rating the cell reads 890 N, so the test code stops the motor at 800 N.</p>
+
+        <figure class="media-figure cad wide">
+          <img src="../images/bevameter/torque-measurement.jpg" alt="Labeled CAD view of the floating gearbox, torque arm, S-type load cell and stop blocks">
+          <figcaption>Torque reaction path: gearbox housing to torque arm to load cell</figcaption>
+        </figure>
+
+        <h3>Shear Shaft and Bearings</h3>
+        <p>The shaft is AISI 1045 cold drawn. The critical section is the 20 mm neck at the lower bearing, with 20.1 N&middot;m of bending and 64 N&middot;m of torque. Assumes 10% uneven soil loading and a 1 mm fillet at the neck.</p>
+        <div class="calc-wrap">
+          <table class="calc-table">
+            <thead><tr><th>Check</th><th>Result</th><th>Target</th></tr></thead>
+            <tbody>
+              <tr><td>Fatigue (DE-Goodman)</td><td>n<sub>f</sub> = 2.4</td><td>at least 2</td></tr>
+              <tr><td>First-cycle yield</td><td>n<sub>y</sub> = 4.5</td><td>at least 2</td></tr>
+              <tr><td>Bearing static safety (32004X ratings)</td><td>s<sub>0</sub> = 16.8</td><td>at least 2</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>CAD Views</h3>
+        <div class="media-grid cols-2 cads">
+          <figure class="media-figure cad">
+            <img src="../images/bevameter/shear-mechanism.jpg" alt="Shear mechanism CAD">
+            <figcaption>Shear mechanism</figcaption>
+          </figure>
+          <figure class="media-figure cad">
+            <img src="../images/bevameter/mechanisms-on-frame.jpg" alt="Shear and pressure mechanisms mounted in the frame">
+            <figcaption>Both mechanisms mounted in the frame</figcaption>
+          </figure>
+          <figure class="media-figure cad">
+            <img src="../images/bevameter/frame.jpg" alt="Two-bay welded tube frame">
+            <figcaption>Two-bay tube frame</figcaption>
+          </figure>
+          <figure class="media-figure cad">
+            <img src="../images/bevameter/frame-hitch.jpg" alt="Frame mounted to the three-point hitch">
+            <figcaption>Frame mounted to the three-point hitch</figcaption>
+          </figure>
+        </div>
+
+        <h3>Explore in 3D</h3>
+        <p>Drag to rotate, scroll or pinch to zoom. Models are converted from the STEP files of our Fusion design.</p>
+        <div class="viewer-tabs">
+          <button type="button" class="active" data-src="../images/bevameter/full_assembly.glb">Full assembly</button>
+          <button type="button" data-src="../images/bevameter/shear_mechanism.glb">Shear mechanism</button>
+          <button type="button" data-src="../images/bevameter/frame.glb">Frame</button>
+        </div>
+        <model-viewer class="cad-viewer" id="cadViewer"
+          src="../images/bevameter/full_assembly.glb" alt="Interactive 3D model of the bevameter"
+          orientation="0deg -90deg 0deg" camera-orbit="215deg 75deg auto"
+          camera-controls touch-action="pan-y" loading="lazy" environment-image="legacy" exposure="1" shadow-intensity="0.8"></model-viewer>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/jstfleur" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://www.3dprintclub.org" target="_blank"><i class="fas fa-print"></i></a>
+        <a href="mailto:Jeremiahstfleur@ufl.edu"><i class="fas fa-envelope"></i></a>
+      </div>
+      <p>&copy; <span id="currentYear"></span> Jeremiah L. St. Fleur. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    (function () {
+      var viewer = document.getElementById('cadViewer');
+      var buttons = document.querySelectorAll('.viewer-tabs button');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          buttons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          viewer.src = btn.dataset.src;
+          viewer.cameraOrbit = '215deg 75deg auto';
+          viewer.cameraTarget = 'auto auto auto';
+          viewer.fieldOfView = 'auto';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

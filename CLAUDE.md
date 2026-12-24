@@ -32,6 +32,7 @@ projects/
 
 teams/
   high-strike.html
+  bevameter.html
   terragator.html
 
 css/style.css           ← All styles (single file)
@@ -116,6 +117,7 @@ All cards use `data-category="..."` for JS filter. Categories in use:
 |------|------|--------|
 | High-Strike Group Project | teams/high-strike.html | Done |
 | TerraGator — MIL | teams/terragator.html | Done |
+| Vehicle-Mounted Bevameter | teams/bevameter.html | Done |
 | 4-Axis 3D Printer | projects/4-axis-printer.html (linked directly, no teams/ wrapper) | In Progress |
 
 ## Footer (all pages)
