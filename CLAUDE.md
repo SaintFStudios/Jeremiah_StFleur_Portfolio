@@ -82,7 +82,7 @@ Home | Projects | Teams | Contact
 - `--transition`
 
 ## Home Page Carousel
-- 6 project cards auto-rotate every 4s
+- 9 project cards auto-rotate every 4s
 - Pauses on `mouseenter` on `.carousel-container`, resumes on `mouseleave`
 - Prev/next buttons reset timer
 - Responsive: 3 cards (>900px), 2 cards (≤900px), 1 card (≤540px)
@@ -102,6 +102,7 @@ All cards use `data-category="..."` for JS filter. Categories in use:
 
 | Card | Link | Category |
 |------|------|----------|
+| Vehicle-Mounted Bevameter | teams/bevameter.html | mechanical design academic |
 | S.C.A.N. Drone | projects/scan-drone.html | robotics controls |
 | Air Engine | projects/air-engine.html | mechanical design |
 | 360° Servo Motor | projects/servo-motor.html | robotics mechanical |
